@@ -1,0 +1,8 @@
+- import_playbook: update.yml
+- import_playbook: user_management.yml
+- import_playbook: ufw.yml
+- import_playbook: unattended_upgrades.yml
+- import_playbook: fail2ban.yml
+- import_playbook: hardening.yml
+- import_playbook: common_packages.yml
+- import_playbook: node_exporter.yml

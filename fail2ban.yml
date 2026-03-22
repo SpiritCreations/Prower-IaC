@@ -1,0 +1,32 @@
+- name: Configure Fail2ban
+  hosts: all
+  become: true
+  tasks:
+    - name: Install Fail2ban
+      apt:
+        name: fail2ban
+        state: present
+
+
+    - name: Copy jail.local
+      copy:
+        dest: /etc/fail2ban/jail.local
+        content: |
+          [DEFAULT]
+          bantime = 24h
+          findtime = 10m
+          maxretry = 3
+
+
+          [sshd]
+          enabled = true
+          port = ssh
+          logpath = /var/log/auth.log
+          backend = systemd
+
+
+    - name: Start and enable Fail2ban
+      service:
+        name: fail2ban
+        state: started
+        enabled: yes 

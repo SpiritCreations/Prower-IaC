@@ -1,0 +1,27 @@
+- name: System Hardening
+  hosts: all
+  become: true
+  tasks:
+    - name: Disable root SSH
+      lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^#?PermitRootLogin'
+        line: 'PermitRootLogin no'
+        state: present
+      notify: Restart SSH
+
+
+    - name: Disable password authentication
+      lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^#?PasswordAuthentication'
+        line: 'PasswordAuthentication no'
+        state: present
+      notify: Restart SSH
+
+
+  handlers:
+    - name: Restart SSH
+      service:
+        name: sshd
+        state: restarted

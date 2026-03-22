@@ -1,0 +1,8 @@
+- name: Package Updater
+  hosts: all
+  become: true
+  tasks:
+    - name: update apt and upgrade packages
+      apt:
+        update_cache: yes
+        upgrade: dist

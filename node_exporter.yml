@@ -1,0 +1,42 @@
+- name: Install Node Exporter
+  hosts: all
+  become: true
+  tasks:
+    - name: Install node exporter
+      apt:
+        name: prometheus-node-exporter
+        state: present
+
+
+    - name: Start & enable node exporter
+      service:
+        name: prometheus-node-exporter
+        state: started
+        enabled: yes
+
+
+- name: Register targets in Prometheus
+  hosts: monitoring
+  become: true
+  tasks:
+    - name: Create targets directory
+      file:
+        path: /etc/prometheus/targets
+        state: directory
+        mode: '0o755'
+        owner: prometheus
+        group: prometheus
+
+
+    - name: Create target file for each host
+      copy:
+        dest: "/etc/prometheus/targets/{{ item }}.yml"
+        content: |
+          - targets:
+              - '{{ hostvars[item].ansible_host }}:9100'
+            labels:
+              instance: '{{ hostvars[item].hostname }}'
+        owner: prometheus
+        group: prometheus
+        mode: '0o644'
+      loop: "{{groups['all'] | difference(groups['monitoring']) }}"

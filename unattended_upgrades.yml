@@ -1,0 +1,15 @@
+- name: Configure Unattended Upgrades
+  hosts: all
+  become: true
+  tasks:
+    - name: Install unattended-upgrades
+      apt: 
+        name: unattended-upgrades
+        state: present
+
+
+    - name: Enable unattended upgrades
+      service:
+        name: unattended-upgrades
+        state: started
+        enabled: yes

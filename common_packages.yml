@@ -1,0 +1,17 @@
+- name: Install Common Packages
+  hosts: all
+  become: true
+  tasks:
+    - name: Install common packages
+      apt:
+        name:
+          - curl
+          - wget
+          - htop
+          - git
+          - vim
+          - net-tools
+          - unzip
+          - ca-certificates
+        state: present
+        update_cache: yes

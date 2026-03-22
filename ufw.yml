@@ -1,0 +1,39 @@
+- name: Configure UFW
+  hosts: all
+  become: true
+  tasks:
+    - name: Install UFW
+      apt:
+        name: ufw
+        state: present
+
+
+    - name: Default Deny Inbound
+      ufw:
+        default: deny
+        direction: incoming
+
+
+    - name: Default Allow Outbound
+      ufw:
+        default: allow
+        direction: outgoing
+
+
+    - name: Allow SSH
+      ufw:
+        rule: allow
+        port: 22
+        proto: tcp
+
+
+    - name: Allow Node Exporter
+      ufw:
+        rule: allow
+        port: 9100
+        proto: tcp
+
+
+    - name: Enable UFW
+      ufw:
+        state: enabled 
