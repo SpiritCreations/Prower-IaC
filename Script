@@ -1,6 +1,0 @@
-[VM]
-192.168.0.13	ansible_user-infra-01		# Infra
-192.168.0.147	ansible_user-root		# Test
-
-[Host]
-192.168.0.234= 	ansible_user-root		# Prower
